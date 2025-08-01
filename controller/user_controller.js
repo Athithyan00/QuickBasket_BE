@@ -4,7 +4,8 @@ var bcrypt=require('bcrypt')
 
 var userGet = async (req, res) => {
   try {
-    res.status(200).send({ data: userCollection, message: 'User Data Was Fetched......' });
+    const user = await userCollection.find()
+    res.status(200).send({ data: user, message: 'User Data Was Fetched......' });
   } catch {
     res.status(500).send({ message: 'Internal Server Error While Getting User Datas.....' });
   }
